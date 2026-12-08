@@ -1,0 +1,108 @@
+APP 1: Image Carousel 
+A basic image slider built with Swiper. Has next/prev arrows, dots at the bottom for navigation, and it auto-plays in a loop.
+
+What I learned: Swiper saves so much time compared to building a carousel yourself. 
+You just pull in the modules you need — navigation for the arrows, pagination for the dots, autoplay for the timer. 
+The loop prop makes it infinite without extra work. Styles come in separate CSS files so they don't clash with your own.
+
+Why: Super useful for any project needing a photo gallery or product showcase. Saves you from writing tons of custom CSS and JS.
+
+
+
+
+APP 2: Student Management System 
+A complete CRUD app with Supabase auth (login/signup), protected routes, and 
+a student records table where you can add, edit, delete, search, sort, and paginate.
+
+What I learned: Zustand stores keep global state organized — useAuthStore handles login/session, useStudentStore handles all the Supabase queries. 
+Protected routes wrap private pages so random users can't access them. React Router manages all the routing. 
+Toastify gives clean success/error notifications. Search, sort, and pagination all happen on the client side here.
+
+Why: This is basically how real dashboards are structured. Separating auth and data into different stores keeps things clean and maintainable. 
+Supabase handles the backend so you don't need to build a separate server.
+
+
+
+
+
+APP 3: Movies Discovery App 
+Search movies from the TMDB API. The search box is debounced so it doesn't fire requests on every keystroke.
+Scroll down and it loads more movies automatically (infinite scroll). Posters display in a responsive grid.
+
+What I learned: Debouncing with setTimeout waits until you stop typing before hitting the API. 
+IntersectionObserver watches a sentinel element at the bottom of the page — when it comes into view, it triggers the next page load. 
+useRef holds that sentinel element. loadingRef prevents duplicate requests if you scroll fast. 
+CSS grid with auto-fit makes responsive columns without media queries. 
+API key lives in .env so it's not in the code.
+
+Why: Shows how to fetch data efficiently in production apps. 
+Debouncing saves API calls (and money). 
+Infinite scroll feels way better than clicking "next page" buttons. 
+Env variables keep secrets secure.
+
+
+
+Notes app in src folder 
+1. Which files are there in notes app ?
+Ans:-
+The main files inside src/ are:
+
+App.jsx
+main.jsx
+Home.jsx
+SignIn.jsx
+SignUp.jsx
+Protected.jsx
+Session.jsx
+Notes.jsx
+UseAuthStore.js
+UseNotesStore.jsx
+supabaseClient.js
+index.css
+
+
+2. What is the need of those files .
+Ans:-
+main.jsx — Starts the React app and loads it inside the web page.
+App.jsx — Controls all pages and routes, such as login, signup, home, and notes.
+Home.jsx — Shows the welcome page with the Login button.
+SignIn.jsx — Displays the login form and logs users into their account.
+SignUp.jsx — Displays the account registration form.
+Protected.jsx — Allows only logged-in users to open the Notes page.
+Session.jsx — Checks whether the user was previously logged in.
+Notes.jsx — Displays notes and provides add, edit, delete, and logout features.
+UseAuthStore.js — Uses Zustand to store login information and handle signup, login, and logout.
+UseNotesStore.jsx — Uses Zustand and Supabase to fetch, add, edit, and delete notes.
+supabaseClient.js — Connects the app to the Supabase database and authentication service.
+index.css — Contains the app’s colors, spacing, layout, and other visual styles.
+
+3. describe what is written there in each file ?
+Ans:-
+main.jsx — Starts the React app and loads App.jsx inside the page.
+App.jsx — Defines the website pages and their addresses. It also checks the user session and shows toast messages.
+Home.jsx — Shows the main welcome page and provides a Login button.
+SignIn.jsx — Displays the login form. It takes the email and password and sends them to Supabase.
+SignUp.jsx — Displays the signup form. It checks the entered details and creates a new account.
+Protected.jsx — Stops users who are not logged in from opening the Notes page.
+Session.jsx — Keeps the user logged in and checks their session when the app starts.
+Notes.jsx — Displays the Notes page. It contains forms and buttons for adding, editing, and deleting notes.
+UseAuthStore.js — Stores login details such as the current user and handles signup, login, logout, and session updates.
+UseNotesStore.jsx — Stores notes and handles note operations with Supabase.
+supabaseClient.js — Creates the connection between the React app and Supabase.
+index.css — Contains the design, colors, sizes, and layout classes used in the app.
+
+4. describe flow of the system?
+Ans:-
+1. The app starts from main.jsx.
+2. App.jsx decides which page should be shown.
+3. The Home page appears first.
+4. If the user is not registered, they open the signup page and create an account.
+5. Supabase creates the account, and the user goes to the login page.
+6. The user enters their email and password.
+7. UseAuthStore.js sends the login request to Supabase.
+8. If login succeeds, Protected.jsx allows the user to open the Notes page.
+9. Notes.jsx asks UseNotesStore.jsx to load the user’s saved notes.
+10. Supabase fetches only the notes belonging to the logged-in user.
+11. The user can add, edit, or delete notes.
+12. UseNotesStore.jsx updates Supabase and immediately updates the notes displayed on screen.
+13. When the user logs out, the session ends and the saved notes are cleared from the app’s memory.
